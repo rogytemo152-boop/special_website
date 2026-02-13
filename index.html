@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💘</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#0b0614;
+      --bg2:#1a0b2e;
+      --pink:#ff4fd8;
+      --pink2:#ff2e7a;
+      --soft:#ffffffd9;
+      --border:#ff4fd833;
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif; }
+
+    body{
+      min-height:100vh;
+      overflow-x:hidden;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      color: white;
+    }
+
+    /* ===== Floating Hearts ===== */
+    .hearts{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      width:18px;
+      height:18px;
+      transform: rotate(45deg);
+      opacity: 0.6;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 10px rgba(255,79,216,0.7));
+    }
+    .heart::before,.heart::after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      background: rgba(255,79,216,0.8);
+      border-radius:50%;
+    }
+    .heart{ background: rgba(255,79,216,0.8); }
+    .heart::before{ left:-9px; top:0; }
+    .heart::after{ left:0; top:-9px; }
+
+    @keyframes floatUp{
+      0%{ transform: translateY(110vh) rotate(45deg); opacity:0; }
+      10%{ opacity:0.6; }
+      100%{ transform: translateY(-30vh) rotate(45deg); opacity:0; }
+    }
+
+    /* ===== Layout ===== */
+    .container{
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px;
+    }
+
+    @keyframes popIn{
+      from{ transform: scale(0.95); opacity:0; }
+      to{ transform: scale(1); opacity:1; }
+    }
+
+    /* ===== Common Card ===== */
+    .card{
+      width: min(950px, 100%);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 45px rgba(255,79,216,0.18);
+      padding: 20px;
+      animation: popIn 0.7s ease;
+    }
+
+    /* ===== HERO ===== */
+    .hero{
+      text-align:center;
+      padding: 50px 26px;
+    }
+
+    .hero h1{
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(40px, 6vw, 74px);
+      color: var(--pink);
+      text-shadow: 0 0 20px rgba(255,79,216,0.45);
+      margin-bottom: 12px;
+    }
+
+    .hero p{
+      color: var(--soft);
+      font-size: clamp(14px, 2vw, 18px);
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 0 auto 18px;
+      opacity: 0.95;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 16px;
+      color: white;
+      background: linear-gradient(90deg, var(--pink), var(--pink2));
+      box-shadow: 0 0 25px rgba(255,79,216,0.35);
+      transition: 0.2s ease;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(255,79,216,0.55);
+    }
+
+    /* ===== Timer ===== */
+    .timerBox{
+      margin: 18px auto 26px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.30);
+      border: 1px solid rgba(255,255,255,0.10);
+      max-width: 720px;
+    }
+
+    .timerBox h3{
+      font-family: "Dancing Script", cursive;
+      font-size: 28px;
+      color: var(--pink);
+      margin-bottom: 12px;
+      text-shadow: 0 0 18px rgba(255,79,216,0.35);
+    }
+
+    .timerGrid{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .tCard{
+      border-radius: 16px;
+      padding: 14px 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 18px rgba(255,79,216,0.08);
+    }
+
+    .tNum{
+      font-size: 26px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .tLabel{
+      font-size: 13px;
+      color: #ffffffc9;
+      margin-top: 2px;
+    }
+
+    /* ===== PASSWORD SCREEN ===== */
+    .passwordScreen{
+      display:none;
+      text-align:center;
+      padding: 40px 22px;
+    }
+
+    .passwordScreen h2{
+      font-family: "Dancing Script", cursive;
+      font-size: 44px;
+      color: var(--pink);
+      text-shadow: 0 0 18px rgba(255,79,216,0.35);
+      margin-bottom: 8px;
+    }
+
+    .passwordScreen p{
+      color:#ffffffc9;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .passRow{
+      display:flex;
+      justify-content:center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    input{
+      width: min(420px, 100%);
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,79,216,0.25);
+      outline:none;
+      background: rgba(0,0,0,0.35);
+      color:white;
+      font-size: 15px;
+    }
+
+    .error{
+      margin-top: 14px;
+      color: #ff86b9;
+      font-size: 14px;
+      display:none;
+    }
+
+    /* ===== Gallery ===== */
+    .gallery{ display:none; }
+
+    .galleryHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 6px 8px 14px;
+    }
+
+    .galleryHeader h2{
+      font-family: "Dancing Script", cursive;
+      font-size: 34px;
+      color: var(--pink);
+      text-shadow: 0 0 18px rgba(255,79,216,0.35);
+    }
+
+    .counter{
+      font-size: 14px;
+      color: #ffffffc9;
+      opacity: 0.9;
+    }
+
+    /* ===== Frame ===== */
+    .frame{
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.35);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .frame img{
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 70vh;
+      border-radius: 18px;
+      display:block;
+      transition: 0.45s ease;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .fadeOut{
+      opacity: 0;
+      transform: scale(1.03);
+    }
+
+  @keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px) scale(1);
+  }
+}
+
+.slideIn {
+  animation: slideFadeIn 0.5s ease;
+}
+
+    .navBtn{
+      position:absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.35);
+      color: white;
+      font-size: 20px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition: 0.2s ease;
+      backdrop-filter: blur(6px);
+      z-index: 5;
+    }
+
+    .navBtn:hover{
+      border-color: rgba(255,79,216,0.55);
+      box-shadow: 0 0 25px rgba(255,79,216,0.25);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .prev{ left: 14px; }
+    .next{ right: 14px; }
+
+    .memory{
+      padding: 18px 12px 10px;
+      text-align:center;
+    }
+
+    .memory h3{
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .memory p{
+      font-size: 15px;
+      color: #ffffffc9;
+      line-height: 1.8;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .afterMemories{
+      display:none;
+      margin-top: 18px;
+      text-align:center;
+      animation: popIn 0.5s ease;
+    }
+
+    /* ===== Love Letter ===== */
+    .letter{ display:none; padding: 26px 22px; }
+
+    .letter h2{
+      font-family: "Dancing Script", cursive;
+      font-size: 44px;
+      color: var(--pink);
+      text-shadow: 0 0 18px rgba(255,79,216,0.35);
+      text-align:center;
+      margin-bottom: 14px;
+    }
+
+    .letterBox{
+      border-radius: 18px;
+      padding: 18px 16px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.10);
+      line-height: 2;
+      color: #ffffffde;
+      font-size: 15px;
+      max-height: 65vh;
+      overflow:auto;
+      white-space: pre-line;
+    }
+
+    .backArea{
+      margin-top: 16px;
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Review Page ===== */
+    .review{
+      display:none;
+      text-align:center;
+      padding: 50px 22px;
+    }
+
+    .review h2{
+      font-family: "Dancing Script", cursive;
+      font-size: 48px;
+      color: var(--pink);
+      text-shadow: 0 0 18px rgba(255,79,216,0.35);
+      margin-bottom: 10px;
+    }
+
+    .reviewText{
+      color:#ffffffd0;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto 26px;
+      font-size: 16px;
+    }
+
+    .reviewBtns{
+      display:flex;
+      justify-content:center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .yesBtn{
+      background: linear-gradient(90deg, #ff4fd8, #ff2e7a);
+    }
+
+    .noBtn{
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: none;
+      transition: 0.15s ease;
+    }
+
+    .noBtn:hover{
+      transform:none;
+      box-shadow:none;
+    }
+
+    .resultMsg{
+      margin-top: 22px;
+      font-size: 18px;
+      color: #ffffffde;
+      min-height: 30px;
+    }
+
+    /* ===== End Page ===== */
+.endPage{
+  display:none;
+  text-align:center;
+  padding: 55px 22px;
+}
+
+.endPage h2{
+  font-family: "Dancing Script", cursive;
+  font-size: 56px;
+  color: var(--pink);
+  text-shadow: 0 0 18px rgba(255,79,216,0.35);
+  margin-bottom: 10px;
+}
+
+.bigHeart{
+  font-size: 70px;
+  margin: 12px 0 18px;
+  animation: heartBeat 1.2s infinite ease-in-out;
+  filter: drop-shadow(0 0 18px rgba(255,79,216,0.35));
+}
+
+@keyframes heartBeat{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.18); }
+}
+
+.endTyping{
+  max-width: 750px;
+  margin: 0 auto;
+  color: #ffffffde;
+  line-height: 1.9;
+  font-size: 17px;
+  white-space: pre-line;
+  min-height: 90px;
+}
+
+
+    @media (max-width: 700px){
+      .galleryHeader h2{ font-size: 28px; }
+      .navBtn{ width: 42px; height: 42px; }
+      .passwordScreen h2{ font-size: 36px; }
+      .letter h2{ font-size: 36px; }
+      .review h2{ font-size: 38px; }
+
+      .timerGrid{
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+   <audio id="bgMusic" src="sigmamusicart-emotional-piano-music-256262.mp3" loop></audio>
+  <button id="muteBtn" class="btn" style="position: fixed; top: 20px; right: 20px; z-index: 10;">🔊</button>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="card hero" id="hero">
+      <h1>Be My Valentine 💘</h1>
+
+      <p>
+        This little page is made for our memories — moments that stay glowing in my heart forever ✨
+      </p>
+
+      <!-- TIMER -->
+      <div class="timerBox">
+        <h3>Time Since 28 Dec 2025 💖</h3>
+
+        <div class="timerGrid">
+          <div class="tCard">
+            <div class="tNum" id="days">0</div>
+            <div class="tLabel">Days</div>
+          </div>
+
+          <div class="tCard">
+            <div class="tNum" id="hours">00</div>
+            <div class="tLabel">Hours</div>
+          </div>
+
+          <div class="tCard">
+            <div class="tNum" id="minutes">00</div>
+            <div class="tLabel">Minutes</div>
+          </div>
+
+          <div class="tCard">
+            <div class="tNum" id="seconds">00</div>
+            <div class="tLabel">Seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="startBtn">Get Started</button>
+    </section>
+
+    <!-- PASSWORD SCREEN -->
+    <section class="card passwordScreen" id="passwordScreen">
+      <h2>Enter The Secret Password 🔐</h2>
+      <p>
+        This part is only for the special person 💗
+      </p>
+
+      <div class="passRow">
+        <input id="passInput" type="password" placeholder="Type the password..." />
+        <button class="btn" id="unlockBtn">Unlock 💞</button>
+      </div>
+
+      <div class="error" id="errorMsg">Wrong password 😅 try again!</div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="card gallery" id="gallery">
+      <div class="galleryHeader">
+        <h2>Our Memories 💞</h2>
+        <div class="counter" id="counter">1 / 9</div>
+      </div>
+
+      <div class="frame">
+        <button class="navBtn prev" id="prevBtn">❮</button>
+        <img id="memoryImg" src="" alt="Memory Image">
+        <button class="navBtn next" id="nextBtn">❯</button>
+      </div>
+
+      <div class="memory">
+        <h3 id="memoryTitle">Memory Title</h3>
+        <p id="memoryText">Memory description...</p>
+      </div>
+
+      <div class="afterMemories" id="afterMemories">
+        <button class="btn" id="goLetterBtn">Go To Love Letter 💌</button>
+      </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section class="card letter" id="letter">
+      <h2>My Love Letter 💌</h2>
+
+      <div class="letterBox" id="letterBox"></div>
+
+      <div class="backArea">
+        <button class="btn" id="backToMemories">Back To Memories 💞</button>
+        <button class="btn" id="goReviewBtn">Rate This Page 💘</button>
+      </div>
+    </section>
+
+    <!-- REVIEW PAGE -->
+    <section class="card review" id="review">
+      <h2>Did You Like It? 💖</h2>
+
+      <p class="reviewText">
+        Be honest... did this page make your heart smile? 🥺✨
+      </p>
+
+      <div class="reviewBtns">
+        <button class="btn yesBtn" id="yesBtn">YES 💗</button>
+        <button class="btn noBtn" id="noBtn">NO 🙄</button>
+      </div>
+
+      <div class="resultMsg" id="resultMsg"></div>
+
+      <div class="backArea" style="margin-top:18px;">
+  <button class="btn" id="endBtn" style="display:none;">End The Program 💘</button>
+</div>
+
+      <div class="backArea">
+        <button class="btn" id="backFromReview">Back 💞</button>
+      </div>
+    </section>
+
+    <section class="card endPage" id="endPage">
+      <h2>Love You... 💖</h2>
+
+      <div class="bigHeart">❤️</div>
+
+      <p class="endTyping" id="endTyping"></p>
+
+      <div class="backArea">
+        <button class="btn" id="restartBtn">Restart 🔁</button>
+      </div>
+  </section>
+
+  </div>
+
+  <script>
+
+// ===== Background Music =====
+const bgMusic = new Audio("sigmamusicart-emotional-piano-music-256262.mp3"); // هنا حط رابط الموسيقى
+bgMusic.loop = true;   // عشان تعيد الموسيقى طول الوقت
+bgMusic.volume = 0.3;  // مستوى الصوت الابتدائي
+
+let musicStarted = false;
+const muteBtn = document.getElementById("muteBtn"); // لازم تضيف الزرار في HTML
+
+// شغل الموسيقى بعد أول ضغطة anywhere
+document.addEventListener("click", () => {
+  if(!musicStarted){
+    bgMusic.play().catch(err => console.log(err));
+    musicStarted = true;
+  }
+}, { once: true });
+
+// زرار Mute / Unmute
+muteBtn.addEventListener("click", () => {
+  if(bgMusic.paused){
+    bgMusic.play();
+    muteBtn.textContent = "🔊";
+  } else {
+    bgMusic.pause();
+    muteBtn.textContent = "🔇";
+  }
+});
+
+    /* ===== Password ===== */
+    const PASSWORD = "28122025"; // <-- change it here
+
+    /* ===== Hearts ===== */
+    const heartsContainer = document.getElementById("hearts");
+    function createHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.left = (Math.random() * 100) + "vw";
+      h.style.animationDuration = (6 + Math.random() * 8) + "s";
+      const size = 10 + Math.random() * 22;
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      h.style.opacity = (0.25 + Math.random() * 0.55);
+      heartsContainer.appendChild(h);
+      setTimeout(() => h.remove(), 12000);
+    }
+    setInterval(createHeart, 220);
+
+    /* =========================================================
+       Timer: Time Since 28 Dec 2025 - 01:00 AM
+    ========================================================= */
+    const startDate = new Date(2025, 11, 28, 1, 0, 0);
+    // month is 0-based => 11 = December
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    function updateTimer(){
+      const now = new Date();
+      let diff = now - startDate;
+
+      // لو التاريخ لسه مجاش -> countdown
+      if(diff < 0){
+        diff = Math.abs(diff);
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+
+      const days = Math.floor(totalSeconds / (24 * 3600));
+      const hours = Math.floor((totalSeconds % (24 * 3600)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = days;
+      hoursEl.textContent = hours.toString().padStart(2, "0");
+      minutesEl.textContent = minutes.toString().padStart(2, "0");
+      secondsEl.textContent = seconds.toString().padStart(2, "0");
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    /* ===== Sections ===== */
+    const hero = document.getElementById("hero");
+    const passwordScreen = document.getElementById("passwordScreen");
+    const gallery = document.getElementById("gallery");
+    const letter = document.getElementById("letter");
+    const review = document.getElementById("review");
+
+    const startBtn = document.getElementById("startBtn");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const passInput = document.getElementById("passInput");
+    const errorMsg = document.getElementById("errorMsg");
+
+    /* ===== Memories ===== */
+    const memories = [
+      { img: "WhatsApp Image 2026-02-12 at 8.32.27 PM (1).jpeg", title: "Most beautiful girl i love to see 💘", text: "💞💞🥰🌚 من الأيام اللي بحبها اوي علشان فضلنا قاعدين مع بعض كتير وكنت شايف الكياتة كلها و تلقائية في التصرفات اللي بتخليني كل ما اشوفك بيها احبك اكتر ده غير ان فطرنا وفضلنا نضحك ونهزر سوا" },
+      { img: "WhatsApp Image 2026-02-12 at 8.32.26 PM (4).jpeg", title: "148cm of magic that stole my heart” 💘🔥", text: "♥️♥️😘 من اجمل الأيام بجد اللي كنت مبسوط فيها علشان كنت مع القمر ده وفضلنا نتصور ونضحك كتير " },
+      { img: "WhatsApp Image 2026-02-12 at 8.32.26 PM (3).jpeg", title: "“I get lost in your beautiful eyes 💕✨", text: "👀♥️♥️ وديه كانت من اجمل اللحظات اللي في اليوم علشان فضلت قاعد معاكي كتير وكنت شايف الجمال كله في عيونك العسل ديه وفضلنا نحكي كتير اوي " },
+      { img: "WhatsApp Image 2026-02-12 at 8.32.22 PM.jpeg", title: "Your laughter is my favorite song and I melt when see your beautiful smile 🎶❤️", text: "🥹♥️♥️ اليوم ده كان ساعة لما قولنا هنذاكر لعملي الداتا بيز وكان يوم مميز بوجودك معايا وكنت كل ما اشوف ضحكة او ابتسامة ليكي بكون مبسوط اوي واضحك تلقائي انا كمان من جمال الضحكة " },
+      { img: "WhatsApp Image 2026-02-12 at 8.32.03 PM.jpeg", title: "Every side of you is my favorite side 💘✨", text: "☺️😍♥️♥️ هنا كنا بنحاول نتصور صورة واحنا زعلانيين بس قلبت ضحك في الاخر وديه من اجمل الحاجات اللي بشوفها فيكي وهي بشاشتك وضحكتك الجميلة" },
+      { img: "WhatsApp Image 2026-02-12 at 8.32.27 PM.jpeg", title: "Standing next to me, but owning the whole picture 💞💓🥰", text: "🤩♥️♥️ من الصور الجميلة اوي اللي اتصورتها معاكي وكانت اول صورة مش سيلفي لينا بس مش هتبقى الأخيرة " },
+      { img: "WhatsApp Image 2026-02-12 at 8.32.01 PM.jpeg", title: "Your face carries a light no one else has and every detail of your face is a masterpiece 🎨💖🥰", text: "😍💞💞 كانت من الأيام الحلوة اوي ديه ساعة لما كنا بنعمل اخر جزء في البروجيكت ونزلنا بدري علشان نصلح مشكلة الفورمز بس في الأخر معرفناش وفضلنا قاعدين في سكوير علوم سوا وكنا بنتفرج على ابن النادي وكانت اجمل حاجة اني بتفرج على المسلسل وانتي معايا " },
+      { img: "WhatsApp Image 2026-02-12 at 8.32.26 PM (1).jpeg", title: "The first photo with the most beautiful girl i have ever seen 1️⃣😍♥️♥️", text: "😍😍💞♥️♥️♥️ اليوم ده لما كنا شغالين مع بعض على السكيما وكان من الأيام المميزة اوي لأن مش بس فضلنا طول اليوم سوا لا وكمان عرفت انك اجمل شريك دراسة بحب اذاكر معاه او اشتغل معاه فعلا اجمل وقت بقضيه بيكون معاكي ايا كان كنا بنعمل ايه " }
+    ];
+
+    let current = 0;
+
+    const memoryImg = document.getElementById("memoryImg");
+    const memoryTitle = document.getElementById("memoryTitle");
+    const memoryText = document.getElementById("memoryText");
+    const counter = document.getElementById("counter");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const afterMemories = document.getElementById("afterMemories");
+    const goLetterBtn = document.getElementById("goLetterBtn");
+    const backToMemories = document.getElementById("backToMemories");
+
+    function renderMemory(withAnimation = true){
+  const m = memories[current];
+
+  counter.textContent = (current + 1) + " / " + memories.length;
+  memoryTitle.textContent = m.title;
+  memoryText.textContent = m.text;
+
+  if(current === memories.length - 1){
+    afterMemories.style.display = "block";
+  } else {
+    afterMemories.style.display = "none";
+  }
+
+  if(!withAnimation){
+    memoryImg.src = m.img;
+    return;
+  }
+
+  memoryImg.classList.add("fadeOut");
+
+  setTimeout(() => {
+    memoryImg.src = m.img;
+    memoryImg.classList.remove("fadeOut");
+
+    // ✨ animation جديدة
+    memoryImg.classList.add("slideIn");
+
+    setTimeout(() => {
+      memoryImg.classList.remove("slideIn");
+    }, 500);
+
+  }, 250);
+}
+
+
+    /* ===== Hero -> Password ===== */
+    startBtn.addEventListener("click", () => {
+      hero.style.display = "none";
+      passwordScreen.style.display = "block";
+      passInput.value = "";
+      errorMsg.style.display = "none";
+      passInput.focus();
+    });
+
+    /* ===== Unlock ===== */
+    function tryUnlock(){
+      const value = passInput.value.trim();
+
+      if(value === PASSWORD){
+        passwordScreen.style.display = "none";
+        gallery.style.display = "block";
+        current = 0;
+        renderMemory(false);
+      }else{
+        errorMsg.style.display = "block";
+      }
+    }
+
+    unlockBtn.addEventListener("click", tryUnlock);
+
+    passInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter") tryUnlock();
+    });
+
+    /* ===== Gallery navigation ===== */
+    nextBtn.addEventListener("click", () => {
+      if(current < memories.length - 1){
+        current++;
+        renderMemory(true);
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if(current > 0){
+        current--;
+        renderMemory(true);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if(gallery.style.display !== "block") return;
+      if(e.key === "ArrowRight") nextBtn.click();
+      if(e.key === "ArrowLeft") prevBtn.click();
+    });
+
+    /* ===== Love Letter typing ===== */
+    const letterBox = document.getElementById("letterBox");
+    const goReviewBtn = document.getElementById("goReviewBtn");
+    goReviewBtn.style.display = "none";
+
+    const loveLetterText = `🌚♥️ كدة تكون خلصت الذكريات.
+
+🫶🏻♥️♥️ وطبعا في آكتر من ديه بكتير، لأن كل لحظة بعيشها معاكي بتكون ذكرى… وبتكون ذكرى حلوة آوي.
+وبحب دايما حتى لو مش قاعد معاكي أو بكلمك… أفضل افتكر الذكريات إللي بينا، وافتكر كل لحظة بنقضيها.
+🫶🏻♥️ ديه لوحدها بتخليني قاعد مبسوط آوي.
+
+إحنا آه فعلا مبقالناش غير شهر ونص مع بعض… مش مدة طويلة.
+بس أنا شايفها سنتين… لأني طول الوقت قبل ما أبقى معاكي مكنتش عارف أحب غيرك فعلا.
+وحبي ليكي عمره ما قل… كان كل يوم بيزيد عن اليوم إللي قبله.
+♥️♥️♥️🫶🏻 لحد ما جه الوقت أخيرا وبقيت معاكي.
+
+وقبل ما ييجي الوقت ده برضو… عيشت معاكي ذكريات حلوة.
+♥️♥️♥️🫶🏻 وكل ما افتكرها أفضل مبسوط إني عرفتك من أول ما دخلنا الكلية.
+
+وكل يوم من ساعة ما عرفتك بجد… كنت بحمد ربنا إني اتظلمت في ثانوية عامة ومخدتش الدرجتين.
+🌚♥️ علشان لو خدتهم كان زماني في جامعة القاهرة… ومكنتش هعرف أشوف القمر إللي مالي حياتي ده.
+😠😂♥️♥️ مش عارف ازاي 148 سنتي واخد قلبي كله… فهميني عملتيها أزاي.
+
+مش محتاج أقول إنك آكتر واحدة بخاف على زعلها… وبخاف عليها آوي بجد.
+وبكون قاعد قلقان لما تختفي فترة طويلة ومعرفش عنك حاجة.
+وبقلق عليكي آوي لما تتعبي… وبقول دايما:
+🤍 يا رب تفضلي كويسة من غير تعب.
+
+ودايما تفضلي فرفوشة… وضحكتك الجميلة متفارقكيش.
+لأنها بجد من أجمل الحاجات إللي فيكي.
+بتغير مودي بجد… حتى لو أنا كنت متضايق.
+♥️♥️🥰🫶🏻 لما أشوفك بتضحكي أو بتهزري… بضحك برضو وأنسى إللي مضايقني.
+
+بجد بحب كل تفاصيلك.
+وبحب كل حاجة بتحكيهالي.
+وبحب أفضل أسمعك… وبحب كل تفصيلة بتقوليهالي عن يومك.
+
+وبحب فيكي الهزار والفرفشة.
+وبحب فيكي طبعك وشخصيتك التلقائية.
+وبحب فيكي الطيبة والقلب الأبيض.
+وبحب فيكي جمالك وعيونك وابتسامتك وطولك ووزنك… وكل حاجة.
+
+بجد فعلا أجمل بنوتة في نظري… وهتفضلي دايما كدة.
+♥️♥️♥️♥️🫶🏻 وهفضل دايما كل ما أشوفك أفرح… وأستنى اليوم إللي هشوفك فيه.
+
+أنا ممكن أفضل اتكلم وأقول كلام آكتر من ده…
+بس عمر ما الكلام هيوصلك قد إيه أنا بحبك وبحب وجودك في حياتي.
+لأن إللي بينا عمره ما يتوصف في كام سطر… بس هو دايما في دماغي وشاغل تفكيري.
+
+والأسف مفيش إنسان بيعرف يكتب كل حاجة هو بيفكر فيها…
+بس أهم حاجة إنها بتفضل في دماغي… ودايما هفضل كدة.
+
+بحبك… وبحب كل إللي بينا.
+حتى لو كنا بنتخانق.
+حتى لو في يوم زعلتي مني… أو في يوم رخمت عليكي فيه.
+
+فا عايزك متزعليش مني.
+وحتى لو زعلتي… هفضل أصالح فيكي.
+🌚♥️♥️♥️🫶🏻 لأني برضو بحب أفضل أصالحك.
+
+ربنا يخليكي ليا يا أجمل حاجة في حياتي.
+وبجد مالية عليا دنيتي ووقتي.
+
+♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️🫶🏻 بحبككككككككككك اويييييييي يا أجمل تنتونة في دنيتي`;
+
+    function typeLetter(text, speed = 28){
+      letterBox.textContent = "";
+      goReviewBtn.style.display = "none";
+
+      let i = 0;
+      const typingInterval = setInterval(() => {
+        letterBox.textContent += text[i];
+        i++;
+
+        letterBox.scrollTop = letterBox.scrollHeight;
+
+        if(i >= text.length){
+          clearInterval(typingInterval);
+
+          // show button after finish typing
+          goReviewBtn.style.display = "inline-block";
+        }
+      }, speed);
+    }
+
+    const endText = `Love You... 💖
+You are my favorite memory…
+and my favorite future too 🥺✨
+Forever yours ❤️`;
+
+function typeEndMessage(text, speed = 45){
+  endTyping.textContent = "";
+  let i = 0;
+
+  const interval = setInterval(() => {
+    endTyping.textContent += text[i];
+    i++;
+
+    if(i >= text.length){
+      clearInterval(interval);
+    }
+  }, speed);
+}
+
+
+    /* ===== Go to letter ===== */
+    goLetterBtn.addEventListener("click", () => {
+      gallery.style.display = "none";
+      letter.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      typeLetter(loveLetterText, 22);
+    });
+
+    /* ===== Back to memories ===== */
+    backToMemories.addEventListener("click", () => {
+      letter.style.display = "none";
+      gallery.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ===== Review Page ===== */
+    const yesBtn = document.getElementById("yesBtn");
+    const endBtn = document.getElementById("endBtn");
+const endPage = document.getElementById("endPage");
+const endTyping = document.getElementById("endTyping");
+const restartBtn = document.getElementById("restartBtn");
+    const noBtn = document.getElementById("noBtn");
+    const resultMsg = document.getElementById("resultMsg");
+    const backFromReview = document.getElementById("backFromReview");
+
+    goReviewBtn.addEventListener("click", () => {
+      letter.style.display = "none";
+      review.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      resultMsg.textContent = "";
+      endBtn.style.display = "none";
+      noBtn.style.transform = "translate(0px, 0px)";
+    });
+
+    backFromReview.addEventListener("click", () => {
+      review.style.display = "none";
+      letter.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    yesBtn.addEventListener("click", () => {
+  resultMsg.textContent = "AWWW 😭💗 I knew it! You just made my whole day ✨";
+  endBtn.style.display = "inline-block";
+});
+
+    function moveNoButton(){
+      const maxX = 260;
+      const maxY = 140;
+
+      const x = (Math.random() * maxX) - (maxX / 2);
+      const y = (Math.random() * maxY) - (maxY / 2);
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mouseover", moveNoButton);
+    endBtn.addEventListener("click", () => {
+  review.style.display = "none";
+  endPage.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  typeEndMessage(endText, 40);
+});
+
+restartBtn.addEventListener("click", () => {
+  endPage.style.display = "none";
+  hero.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // reset
+  passInput.value = "";
+  errorMsg.style.display = "none";
+  resultMsg.textContent = "";
+  endBtn.style.display = "none";
+  noBtn.style.transform = "translate(0px, 0px)";
+});
+
+  </script>
+
+</body>
+</html>
